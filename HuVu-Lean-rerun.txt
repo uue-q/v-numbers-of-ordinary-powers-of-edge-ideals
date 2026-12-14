@@ -1,0 +1,35 @@
+Hu–Vu v-Numbers of ordinary powers of edge ideals
+Fresh check of the December 13 package on December 14, 2026
+
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Mathlib v4.19.0 (c44e0c8ee63ca166450922a373c7409c5d26b00b)
+Lake used local path overrides for the pinned dependency revisions.
+Command: lake --packages=local-packages.json env lean -DwarningAsError=true HuVu.lean
+
+f881368133696a3e7201fc778873a87d8dc40e3dc19853faf0e29308e3a3ea2d  HuVu.lean
+21af2681ec06b3ba2949e5e7ba101f16cddb403d111bf6fe840ae66c61205287  v-numbers-of-ordinary-powers-of-edge-ideals.pdf
+
+Vnum.theorem_1_1 {V : Type} [DecidableEq V] [Fintype V] (K : Type) [Field K] (G : Vnum.Graph V)
+  (edge : ∃ u v, G.adj u v) (t : ℕ) (ht : 1 ≤ t) :
+  Vnum.vNumber (Vnum.edgeIdeal K G ^ t) =
+    sInf
+      {d |
+        ∃ U,
+          Vnum.admissible G t U ∧
+            max (2 * t - 2 + (Vnum.parts (Vnum.Near G) U).card)
+                (t - 1 + ∑ B ∈ Vnum.parts G.adj U, Vnum.mu G B + (Vnum.parts G.adj U).card) =
+              d}
+Vnum.certificate {V : Type} [DecidableEq V] [Fintype V] {G : Vnum.Graph V} {t : ℕ} (K : Type) [Field K]
+  (edge : ∃ u v, G.adj u v) (ht : 1 ≤ t) :
+  IsLeast {d | Vnum.witness (Vnum.edgeIdeal K G ^ t) d} (Vnum.vNumber (Vnum.edgeIdeal K G ^ t)) ∧
+    IsLeast (Vnum.values G t) (Vnum.vNumber (Vnum.edgeIdeal K G ^ t))
+'Vnum.singleEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vnum.theorem_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vnum.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vnum.mu_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vnum.matchingCopies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vnum.componentCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vnum.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Vnum.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Exit status: 0
